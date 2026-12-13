@@ -52,6 +52,8 @@ const WHATSAPP = "918368031340";
 document.documentElement.classList.add("js");
 const $ = s => document.querySelector(s);
 const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text) n.textContent = text; return n; };
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+if (!calm) $(".hero-video").autoplay = true;
 
 function fillSlot(slot, src, shot, finish) {
   slot.textContent = "";
@@ -203,7 +205,6 @@ burger.onclick = () => menu(!nav.classList.contains("open"));
 $("#menu").addEventListener("click", e => { if (e.target.closest("a")) menu(false); });
 addEventListener("keydown", e => { if (e.key === "Escape" && nav.classList.contains("open")) { menu(false); burger.focus(); } });
 matchMedia("(min-width: 1041px)").addEventListener("change", () => menu(false));
-const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const onScroll = () => {
   nav.classList.toggle("scrolled", scrollY > 30);
   if (!calm && scrollY < innerHeight) $("#heroArt").style.transform = `translateY(${scrollY * 0.08}px)`;
